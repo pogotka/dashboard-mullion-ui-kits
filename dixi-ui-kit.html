@@ -1,0 +1,215 @@
+<!doctype html><html lang="ru" data-tone="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Mullion · UI Kit</title>
+<style>
+:root{color-scheme:dark;--bg:#161b19;--card:#202824;--soft:#28342f;--ink:#edf5f0;--muted:#a9bdb3;--line:#3a4c43;--accent:#9be8c8;--accent-ink:#173128;--warn:#ffce98}
+:root[data-tone=light]{color-scheme:light;--bg:#edf4ef;--card:#fff;--soft:#e2ede6;--ink:#172b22;--muted:#486257;--line:#b9cec2;--warn:#784511}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button,input{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 12px}button:hover{background:var(--soft)}button[aria-pressed=true],.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:650}.primary:hover,button[aria-pressed=true]:hover{background:#b4f4d8}.mono{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.top{border-bottom:1px solid var(--line)}.top>div,main{max-width:1170px;margin:auto;padding:13px 30px}.logo{width:24px;height:24px;border-radius:5px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}.hero{padding:38px 0 25px;display:grid;gap:10px;border-bottom:1px solid var(--line)}h1{font-size:clamp(38px,7vw,82px);line-height:.95;letter-spacing:-.07em}.hero p{color:var(--muted);max-width:48ch}.nav{margin-top:8px}.nav a{font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:4px 8px}.nav a:hover{background:var(--soft)}section{margin:22px 0;scroll-margin-top:15px}h2{font-size:20px;letter-spacing:-.035em;margin-bottom:9px}h3{font-size:14px}.box{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px}.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metrics{display:flex;flex-wrap:wrap;gap:15px;margin:9px 0}.big{font-size:36px;line-height:1;font-weight:700;letter-spacing:-.07em}.chart{min-height:150px;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;padding:12px 0 5px;border-bottom:1px solid var(--line)}.plot-column{height:128px;display:flex;align-items:center;flex-direction:column-reverse;gap:3px;min-width:0}.plot-column i{background:var(--accent);width:100%;max-width:9px;aspect-ratio:1;border-radius:50%}.plot-column i.queued{opacity:.46}.plot-column i.failed{background:var(--warn)}.chart[data-style=line] .plot-column i{visibility:hidden}.chart[data-style=line] .plot-column i:last-child{visibility:visible;width:100%;max-width:none;height:3px;border-radius:2px}.chart[data-style=bars] .plot-column{gap:0}.chart[data-style=bars] .plot-column i{border-radius:0}.chart[data-style=bars] .plot-column i:last-child{border-radius:3px 3px 0 0}.ticks{display:flex;justify-content:space-between;margin-top:5px}.notice{margin-top:12px;border-left:3px solid var(--warn);padding:8px 11px;background:var(--soft)}.badge{font:600 11px ui-monospace,monospace;padding:4px 6px;border-radius:3px;background:var(--soft);color:var(--muted);white-space:nowrap}.badge.good{color:var(--accent-ink);background:var(--accent)}.badge.warn{color:var(--warn)}.queue-item{padding:10px 0;border-bottom:1px solid var(--line)}.queue-item:last-child{border-bottom:0}.queue-item .row:last-child{margin-top:7px}.tabs{margin:0 0 9px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;border-top:1px solid var(--line);padding:9px 8px}th{color:var(--muted);font-size:11px}.strip{display:inline-flex;gap:3px}.strip i{width:4px;height:14px;border-radius:2px;background:var(--accent)}.strip i.dim{opacity:.24}.strip i.warn{background:var(--warn)}.stack{display:grid;gap:8px}.steps{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:0;list-style:none}.steps li{border-bottom:2px solid var(--line);padding:4px}.steps li[aria-current=step]{border-color:var(--accent);font-weight:750}.switch input{accent-color:var(--accent)}.state{min-height:117px}.skeleton{display:block;height:8px;background:var(--soft);border-radius:4px;margin:8px 0}.skeleton:last-child{width:63%}dialog{width:min(430px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px}dialog::backdrop{background:#0a130eaa}.toast{position:fixed;right:16px;bottom:16px;background:var(--accent);color:var(--accent-ink);padding:10px;border-radius:7px}[hidden]{display:none!important}footer{padding:15px 0;border-top:1px solid var(--line)}@media(max-width:690px){.grid,.split{grid-template-columns:minmax(0,1fr)}.top>div,main{padding-inline:14px}.hero{padding-top:27px}.top button{padding:5px 7px}}
+</style>
+<header class="top"><div class="row spread"><span class="row mono"><b class="logo">M</b> Mullion · UI Kit</span><div class="row"><button id="open-search">Поиск</button><button id="theme">Светлая тема</button></div></div></header>
+<main><div class="hero"><h1>Операции и<br>автоматизация</h1><p>Графики, очереди и состояния интерфейса по мотивам Mullion от Dixi.</p><nav class="row nav" aria-label="Разделы"><a href="#runs">Запуски</a><a href="#workflows">Сценарии</a><a href="#settings">Настройка</a><a href="#states">Состояния</a></nav></div>
+<section id="runs"><h2>Запуски и согласования</h2><div class="grid">
+<article class="box"><div class="row spread"><h3>Активность запусков</h3><div class="row" id="range" aria-label="Период"><button aria-pressed="true">Сегодня</button><button aria-pressed="false">7 дней</button><button aria-pressed="false">30 дней</button></div></div>
+<div class="metrics"><strong class="big" id="run-total">286</strong><div><span class="mono muted">Успешно</span><br>99,4%</div><div><span class="mono muted">Медиана</span><br>4,1 с</div><div><span class="mono muted">Пик</span><br>09:00</div></div>
+<div class="row" id="styles" aria-label="Тип графика"><button data-style="dots" aria-pressed="true">Точки</button><button data-style="line" aria-pressed="false">Профиль</button><button data-style="bars" aria-pressed="false">Столбцы</button></div>
+<div class="chart" id="chart" role="img" aria-label="Распределение запусков за сегодня"></div><div class="ticks mono muted" id="ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<div class="row mono muted" style="margin-top:8px"><span class="badge good">Выполнено</span><span class="badge">В очереди</span><span class="badge warn">Ошибка</span></div><div class="notice row spread"><span id="retry-text">8 запусков ждут повторной попытки</span><button id="retry">Приостановить</button></div></article>
+<article class="box"><div class="row spread"><h3>Требуют согласования</h3><span class="badge" id="queue-count">3</span></div><div id="queue"></div></article>
+</div></section>
+<section id="workflows"><h2>Сценарии и история</h2><div class="box"><div class="row spread tabs"><div class="row" id="filters" aria-label="Статус сценария"><button aria-pressed="true">Активные</button><button aria-pressed="false">На паузе</button><button aria-pressed="false">Черновики</button></div><button class="primary" id="jump-wizard">Новый сценарий</button></div>
+<div class="table-wrap"><table><thead><tr><th>Сценарий</th><th>Последние 16 запусков</th><th>Состояние</th></tr></thead><tbody id="workflow-rows"></tbody></table></div></div></section>
+<section id="settings"><h2>Настройка сценария</h2><div class="grid">
+<form id="wizard" class="box stack"><ol class="steps mono" id="steps"><li aria-current="step">Триггер</li><li>Действие</li><li>Проверка</li></ol><div id="wizard-panel" class="stack"></div><div class="row"><button type="button" id="back-step" hidden>Назад</button><button class="primary" id="next-step">Далее</button></div></form>
+<article class="box stack"><h3>Уведомления</h3><label class="switch"><input type="checkbox" role="switch" checked> Ошибки сценариев</label><label class="switch"><input type="checkbox" role="switch"> Еженедельная сводка</label><label class="switch"><input type="checkbox" role="switch" checked> Запросы на согласование</label></article></div></section>
+<section id="states"><h2>Состояния интерфейса</h2><div class="split"><article class="box stack state"><h3>Пустой список</h3><p class="muted">История появится после первого запуска.</p></article><article class="box stack state"><h3>Ошибка загрузки</h3><p class="muted" id="error-text">Связь с сервисом прервана.</p><button id="recover">Повторить</button></article><article class="box state" aria-label="Пример загрузки"><h3>Загрузка</h3><i class="skeleton"></i><i class="skeleton"></i><i class="skeleton"></i></article></div><div class="row" style="margin-top:9px"><button id="open-modal">Модальное окно</button><button id="show-toast" title="Показать уведомление внизу страницы">Уведомление</button></div></section>
+<footer class="row spread muted"><a href="https://www.dixi.agency/kit/preview?accent=9BE8C8">Референс · Dixi ↗</a><a href="ui-kit.html">Dashboard UI Kit ↗</a></footer></main>
+<dialog id="dialog" aria-labelledby="dialog-title"><form method="dialog" class="row spread"><h2 id="dialog-title"></h2><button aria-label="Закрыть">×</button></form><div class="stack" id="dialog-body"></div></dialog><div role="status" id="toast" class="toast" hidden></div>
+<script>
+const el = id => document.getElementById(id);
+let timer;
+function toast(message) {
+  const output=el('toast');
+  output.textContent=message;
+  output.hidden=false;
+  clearTimeout(timer);
+  timer=setTimeout(()=>{output.hidden=true;},2600);
+}
+function pick(id, callback) {
+  const buttons=[...el(id).querySelectorAll('button')];
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    callback(index,button);
+  }));
+}
+el('theme').onclick=()=>{
+  const light=document.documentElement.dataset.tone==='dark';
+  document.documentElement.dataset.tone=light?'light':'dark';
+  el('theme').textContent=light?'Тёмная тема':'Светлая тема';
+};
+let period=0;
+const heights=[3,4,7,4,3,4,7,8,10,11,8,5,5,7,6,6,5,6,7,5,5,4,4,3];
+function chart() {
+  el('chart').replaceChildren();
+  for (const [index,value] of heights.entries()) {
+    const column=document.createElement('div');
+    column.className='plot-column';
+    const count=period===0?value:Math.max(2,Math.min(11,value+((index+period)%5)-2));
+    for (let dot=0;dot<count;dot++) {
+      const mark=document.createElement('i');
+      if(index===10&&dot===count-1) mark.className='failed';
+      else if(index>14) mark.className='queued';
+      column.append(mark);
+    }
+    el('chart').append(column);
+  }
+}
+chart();
+pick('range',index=>{
+  period=index;
+  el('run-total').textContent=['286','1 942','8 315'][index];
+  el('chart').setAttribute('aria-label',['Распределение за сегодня','Распределение за 7 дней','Распределение за 30 дней'][index]);
+  const scales=[['00:00','06:00','12:00','18:00','24:00'],['День 1','День 3','День 5','День 7'],['День 1','День 10','День 20','День 30']];
+  el('ticks').replaceChildren(...scales[index].map(label=>{const span=document.createElement('span');span.textContent=label;return span;}));
+  chart();
+});
+pick('styles',(_,button)=>{el('chart').dataset.style=button.dataset.style;});
+let paused=false;
+el('retry').onclick=()=>{
+  paused=!paused;
+  el('retry').textContent=paused?'Возобновить':'Приостановить';
+  el('retry-text').textContent=paused?'Повторные попытки приостановлены':'8 запусков ждут повторной попытки';
+};
+function modal(title) {
+  el('dialog-title').textContent=title;
+  const content=el('dialog-body');
+  content.replaceChildren();
+  el('dialog').showModal();
+  return content;
+}
+const requests=[['AC-104','Доступ к аналитике','Доступы · 12 мин'],['FI-061','Выгрузка сверки','Финансы · 24 мин'],['OP-087','Обновление справочника','Операции · 46 мин']];
+function queue() {
+  const list=el('queue');
+  list.replaceChildren();
+  el('queue-count').textContent=requests.length;
+  if(!requests.length) list.textContent='Все запросы разобраны.';
+  for(const [index,[id,title,meta]] of requests.entries()){
+    const entry=document.createElement('article');
+    entry.className='queue-item';
+    entry.innerHTML='<div class="mono muted">'+id+'</div><h3>'+title+'</h3><p class="muted">'+meta+'</p><div class="row"><button>Согласовать</button><button>Отклонить</button></div>';
+    entry.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+      const answer=button.textContent==='Согласовать'?'Запрос согласован':'Запрос отклонён';
+      requests.splice(index,1);
+      queue();
+      toast(answer);
+    });
+    list.append(entry);
+  }
+}
+queue();
+const workflows=[
+  [['Сверка счетов','Проверка платежей','Замедлен'],['Подключение сотрудника','Доступы и почта','Работает'],['Обновление каталога','Импорт · каждый час','Работает']],
+  [['Архивация документов','По расписанию','На паузе']],
+  [['Отчёт по затратам','Триггер ещё не настроен','Черновик']]
+];
+function rows(index) {
+  const table=el('workflow-rows');
+  table.replaceChildren();
+  for(const [name,desc,status] of workflows[index]){
+    const row=table.insertRow();
+    row.insertCell().innerHTML='<strong>'+name+'</strong><br><span class="muted">'+desc+'</span>';
+    const strip=document.createElement('span');
+    strip.className='strip';
+    strip.setAttribute('aria-label',status==='Работает'?'16 успешных запусков':status==='Замедлен'?'12 выполнено, 1 ошибка, 3 в очереди':'Запусков нет');
+    if (index===0) for(let i=0;i<16;i++){
+      const bar=document.createElement('i');
+      if(status==='Замедлен'&&i>11) bar.className=i===12?'warn':'dim';
+      strip.append(bar);
+    }
+    row.insertCell().append(strip);
+    row.insertCell().innerHTML='<span class="badge '+(status==='Работает'?'good':status==='Замедлен'?'warn':'')+'">'+status+'</span>';
+  }
+}
+rows(0);
+pick('filters',rows);
+let step=0;
+let name='';
+let action='Отправить уведомление';
+function wizard(){
+  [...el('steps').children].forEach((item,index)=>{
+    if(index===step) item.setAttribute('aria-current','step');
+    else item.removeAttribute('aria-current');
+  });
+  el('back-step').hidden=step===0;
+  el('next-step').textContent=step===2?'Создать сценарий':'Далее';
+  const panel=el('wizard-panel');
+  panel.replaceChildren();
+  if(step===0){
+    const label=document.createElement('label');
+    label.className='stack';label.textContent='Название сценария';
+    const field=document.createElement('input');
+    field.required=true;field.maxLength=80;field.value=name;field.placeholder='Например, ежедневный отчёт';
+    field.oninput=()=>{name=field.value;field.setCustomValidity('');};
+    label.append(field);
+    panel.append(label);
+  }else if(step===1){
+    const options=document.createElement('div');
+    options.className='row';
+    for(const value of ['Отправить уведомление','Записать результат']){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=value;button.setAttribute('aria-pressed',String(value===action));
+      button.onclick=()=>{action=value;wizard();};
+      options.append(button);
+    }
+    panel.append(options);
+  }else{
+    panel.textContent=name.trim()+' · '+action;
+  }
+}
+el('wizard').onsubmit=event=>{
+  event.preventDefault();
+  if(step===0&&!name.trim()){
+    const field=el('wizard-panel').querySelector('input');
+    field.setCustomValidity('Введите название сценария.');
+    field.reportValidity();
+    return;
+  }
+  if(step<2)step++;
+  else{
+    workflows[2].push([name.trim().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),action,'Черновик']);
+    el('filters').querySelectorAll('button')[2].click();
+    toast('Черновик добавлен в список');
+    name='';step=0;
+  }
+  wizard();
+};
+el('back-step').onclick=()=>{step--;wizard();};
+el('jump-wizard').onclick=()=>{location.hash='settings';el('wizard').querySelector('input,button:not([hidden])')?.focus();};
+wizard();
+el('recover').onclick=()=>{el('error-text').textContent='Связь восстановлена.';el('recover').disabled=true;};
+el('show-toast').onclick=()=>toast('Настройки применены');
+el('open-modal').onclick=()=>{modal('Подтверждение действия').textContent='Образец диалога для проверки заголовка, фокуса и закрытия.';};
+function search(){
+  if(el('dialog').open)return;
+  const body=modal('Поиск компонентов');
+  const input=document.createElement('input');
+  input.placeholder='Поиск по разделам';
+  input.setAttribute('aria-label','Поиск по разделам');
+  const results=document.createElement('div');
+  results.className='stack';
+  const links=[...document.querySelectorAll('.nav a')];
+  function render(){
+    results.replaceChildren();
+    for(const source of links.filter(link=>link.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))){
+      const link=source.cloneNode(true);
+      link.onclick=()=>el('dialog').close();
+      results.append(link);
+    }
+    if(!results.childElementCount)results.textContent='Совпадений нет';
+  }
+  input.oninput=render;
+  body.append(input,results);
+  render();input.focus();
+}
+el('open-search').onclick=search;
+document.addEventListener('keydown',event=>{
+  if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();search();}
+});
+</script></html>

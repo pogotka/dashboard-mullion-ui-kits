@@ -2,6 +2,12 @@
 
 Две интерактивные галереи компонентов. Откройте HTML-файлы в браузере. Галереи работают локально на демонстрационных данных и не требуют установки.
 
+## React-компоненты Classic Dashboard
+
+[Код, запуск и пример импорта](react-kit/README.md)
+
+![Каталог React-компонентов](react-kit/preview.jpg)
+
 ## Dashboard UI Kit
 
 [HTML](ui-kit.html) · [Референс Shadcn UI Kit](https://shadcnuikit.com/dashboard/default)
